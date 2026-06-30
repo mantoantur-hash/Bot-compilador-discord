@@ -1,0 +1,15 @@
+[Unit]
+Description=Discord Code Execution Bot
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/caminho/para/discord_code_bot
+ExecStart=/caminho/para/discord_code_bot/venv/bin/python run.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/caminho/para/discord_code_bot/codebot_stdout.log
+StandardError=append:/caminho/para/discord_code_bot/codebot_stderr.log
+
+[Install]
+WantedBy=multi-user.target
